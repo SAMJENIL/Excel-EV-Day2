@@ -1,0 +1,161 @@
+{
+  "doctype": "DocType",
+  "name": "EV Retail Registration",
+  "module": "Excelev",
+  "autoname": "format:EVR-{#####}",
+  "naming_rule": "Expression",
+  "is_submittable": 1,
+  "track_changes": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "vehicle_vin",
+    "delivery_note",
+    "dealer",
+    "company",
+    "vehicle_model",
+    "registered_by",
+    "retail_sale",
+    "buyer_name",
+    "retail_invoice",
+    "sale_date",
+    "original_coverage",
+    "battery_serial",
+    "battery_expiry",
+    "motor_serial",
+    "motor_expiry",
+    "controller_serial",
+    "controller_expiry"
+  ],
+  "fields": [
+    {
+      "label": "Vehicle VIN",
+      "fieldname": "vehicle_vin",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "unique": 1
+    },
+    {
+      "label": "Delivery Note",
+      "fieldname": "delivery_note",
+      "fieldtype": "Link",
+      "options": "Delivery Note",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "label": "Dealer",
+      "fieldname": "dealer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "label": "Company",
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "read_only": 1
+    },
+    {
+      "label": "Vehicle Model",
+      "fieldname": "vehicle_model",
+      "fieldtype": "Link",
+      "options": "Item",
+      "read_only": 1
+    },
+    {
+      "label": "Registered By",
+      "fieldname": "registered_by",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "label": "Retail Sale",
+      "fieldname": "retail_sale",
+      "fieldtype": "Section Break"
+    },
+    {
+      "label": "Buyer Name",
+      "fieldname": "buyer_name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "label": "Retail Invoice",
+      "fieldname": "retail_invoice",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "label": "Sale Date",
+      "fieldname": "sale_date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "label": "Original coverage",
+      "fieldname": "original_coverage",
+      "fieldtype": "Section Break"
+    },
+    {
+      "label": "Battery Serial",
+      "fieldname": "battery_serial",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "label": "Battery Expiry",
+      "fieldname": "battery_expiry",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "label": "Motor Serial",
+      "fieldname": "motor_serial",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "label": "Motor Expiry",
+      "fieldname": "motor_expiry",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "label": "Controller Serial",
+      "fieldname": "controller_serial",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "label": "Controller Expiry",
+      "fieldname": "controller_expiry",
+      "fieldtype": "Date",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "print": 1,
+      "report": 1,
+      "submit": 1
+    },
+    {
+      "role": "Stock Manager",
+      "read": 1,
+      "print": 1,
+      "report": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC"
+}

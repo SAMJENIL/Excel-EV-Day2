@@ -1,0 +1,92 @@
+{
+  "doctype": "DocType",
+  "name": "EV Dealer Access",
+  "module": "Excelev",
+  "autoname": "format:EDA-{#####}",
+  "naming_rule": "Expression",
+  "is_submittable": 0,
+  "track_changes": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "dealer_user",
+    "dealer",
+    "company",
+    "enabled",
+    "coverage_terms",
+    "battery_months",
+    "motor_months",
+    "controller_months"
+  ],
+  "fields": [
+    {
+      "label": "Dealer User",
+      "fieldname": "dealer_user",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1,
+      "unique": 1
+    },
+    {
+      "label": "Dealer",
+      "fieldname": "dealer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "label": "Company",
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "label": "Enabled",
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "label": "Coverage terms",
+      "fieldname": "coverage_terms",
+      "fieldtype": "Section Break"
+    },
+    {
+      "label": "Battery Months",
+      "fieldname": "battery_months",
+      "fieldtype": "Int",
+      "non_negative": 1,
+      "reqd": 1
+    },
+    {
+      "label": "Motor Months",
+      "fieldname": "motor_months",
+      "fieldtype": "Int",
+      "non_negative": 1,
+      "reqd": 1
+    },
+    {
+      "label": "Controller Months",
+      "fieldname": "controller_months",
+      "fieldtype": "Int",
+      "non_negative": 1,
+      "reqd": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "print": 1,
+      "report": 1,
+      "submit": 0
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC"
+}

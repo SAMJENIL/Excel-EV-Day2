@@ -1,0 +1,33 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<link rel="stylesheet" href="/assets/excelev/ev/dealer.css">
+<div id="ev">
+<div class="mast">
+    <b><i>ϟ</i> EXCEL EV</b>
+    <span id="dealerName">Dealer portal</span>
+</div>
+{% if logged_in %}
+<div id="home">
+    <div class="showroom">
+        <div><small>Dealer desk</small><h1>Vehicle handovers</h1>
+        <p>Register a sale or find a warranty certificate.</p></div>
+        <img id="modelsEV" src="/assets/excelev/ev/duo.png" alt="Excel City and Prime scooters">
+    </div>
+    <div class="metrics"><div id="stats" aria-live="polite"></div><button id="reload">↻ Refresh</button></div>
+    <div class="tools">
+        <div class="switcher"><button id="pending" class="on" disabled>Awaiting sale</button><button id="registered" disabled>Warranty records</button></div>
+        <input type="search" id="findEV" aria-label="Search by VIN, buyer, invoice or delivery note" placeholder="Search VIN, buyer or invoice" disabled>
+        <select id="modelEV" aria-label="Vehicle model" disabled><option value="">All models</option><option>EV-CITY</option><option>EV-PRIME</option></select>
+    </div>
+    <div id="fleet" aria-live="polite">Loading deliveries…</div>
+</div>
+<section id="panel" hidden></section>
+<p id="notice" role="alert"></p>
+<script src="/assets/excelev/ev/dealer.js"></script>
+{% else %}
+<div class="showroom"><div><small>Dealer portal</small><h1>Vehicle handovers</h1>
+<a class="primary" href="/login?redirect-to=/ev_dealer">Dealer sign-in →</a></div>
+<img src="/assets/excelev/ev/duo.png" alt="City and Prime"></div>
+{% endif %}
+</div>
+{% endblock %}

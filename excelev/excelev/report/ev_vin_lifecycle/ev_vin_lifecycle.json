@@ -1,0 +1,15 @@
+{
+ "doctype": "Report",
+ "name": "EV VIN Lifecycle",
+ "report_name": "EV VIN Lifecycle",
+ "ref_doctype": "Serial No",
+ "module": "Excelev",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "disabled": 0,
+ "add_total_row": 0,
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Stock Manager"}
+ ]
+}

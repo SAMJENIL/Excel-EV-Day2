@@ -1,0 +1,67 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<link rel="stylesheet" href="/assets/excelev/studio/studio.css">
+<div id="studio" data-login="{% if logged_in %}1{% else %}0{% endif %}">
+  <div class="bar"><b><i>ϟ</i> EXCEL EV</b><a href="#build">Configure</a><a href="#compare">Compare</a><a href="#running">Savings</a><button class="ink" id="tryRide">Test ride ↗</button></div>
+  <div id="build">
+    <div class="stage">
+      <div class="over"><span>EXCEL EV &nbsp; / &nbsp; 01</span><span id="finish">Pearl</span></div>
+      <canvas id="photo" tabindex="0" width="1011" height="778" role="img" aria-label="Excel City scooter"></canvas>
+      <div class="orbit"><button id="spinL" aria-label="Rotate left">↶</button><span>360° · Drag to turn</span><button id="spinR" aria-label="Rotate right">↷</button></div>
+      <div class="switchEV"><button id="lamps">Lights on</button><button id="zoomEV">Zoom +</button><button id="restoreEV">Reset</button><button id="save3d">Save GLB ↓</button></div>
+      <div class="spec"><div><strong id="power">1,500 W</strong>Motor</div><div><strong id="capacity">2 kWh</strong>Battery</div><div><strong id="screen">LCD</strong>Display</div></div>
+    </div>
+    <div class="choices">
+      <div class="eyebrow">Design your ride</div>
+      <h1>Excel <span id="modelTitle">City</span></h1>
+      <div id="variants"></div>
+      <h3>Finish <span id="shade"></span></h3><div id="paints"></div>
+      <h3>Accessories <span>Preview in 3D</span></h3><div id="addons"></div>
+      <div class="total"><span>Estimated subtotal</span><b id="sum">…</b></div>
+      <button class="ink wide" id="goQuote" disabled>Request a quotation →</button>
+      <small>INR list prices. Taxes, insurance and registration may apply. Concept model. Actual finishes may vary.</small>
+      <p id="catalogueError" role="alert"></p>
+    </div>
+  </div>
+  <section id="compare">
+    <div class="eyebrow">Model guide</div><h2>City or Prime?</h2>
+    <table><thead><tr><th>Compare</th><th>City</th><th>Prime</th></tr></thead>
+    <tbody><tr><td>Motor</td><td>1,500 W</td><td>2,500 W</td></tr>
+    <tr><td>Battery</td><td>2 kWh</td><td>3 kWh</td></tr>
+    <tr><td>Display</td><td>LCD</td><td>Digital</td></tr>
+    <tr><td>List price</td><td id="cityPrice"></td><td id="primePrice"></td></tr></tbody></table>
+    <div class="guide"><label>Your priority<select id="priority"><option value="price">Lower purchase price</option><option value="power">Higher motor power</option><option value="battery">Larger battery</option></select></label>
+    <div id="advice"></div><button class="ink" id="pick">Choose City</button></div>
+  </section>
+  <section id="running">
+    <div><div class="eyebrow">Running cost calculator</div><h2>What could you save?</h2>
+      <div class="inputs">
+        <label>Daily travel · km<input id="km" type="number" value="30" min="0" max="1000"></label>
+        <label>Riding days / month<input id="days" type="number" value="25" min="1" max="31"></label>
+        <label>Petrol · ₹/litre<input id="fuel" type="number" value="102" step="any" min="0"></label>
+        <label>Petrol scooter · km/litre<input id="mileage" type="number" value="45" step="any" min="0.1"></label>
+        <label>Electricity · ₹/kWh<input id="tariff" type="number" value="8" step="any" min="0"></label>
+        <label>EV · Wh/km at plug<input id="wh" type="number" value="35" step="any" min="1"></label>
+      </div>
+    </div>
+    <div class="savings" aria-live="polite"><div class="eyebrow" id="sLabel">Estimated annual savings</div><strong id="saving"></strong><p id="costs"></p>
+    <small>Illustrative inputs for either model. Edit them to reflect your journey. Energy costs only.</small></div>
+  </section>
+  <dialog id="checkout" aria-labelledby="dialogTitle">
+    <div class="topline"><b>EXCEL EV</b><button id="dismiss" aria-label="Close">×</button></div>
+    <h2 id="dialogTitle">Your quotation</h2><p id="summary"></p>
+    <div id="auth" hidden><p>Sign in to continue with this build. We use your account email for the enquiry.</p><a class="ink wide" href="/login?redirect-to=/ev_studio">Sign in →</a></div>
+    <form id="buyer" hidden>
+      <label>Full name<input name="full" autocomplete="name" minlength="2" maxlength="80" required></label>
+      <label>Mobile number<input name="mobile" autocomplete="tel-national" inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10 digits" required></label>
+      <label class="rowEV"><input type="checkbox" id="includeRide"> Request a 30-minute test ride</label>
+      <div id="booking" hidden><label>Ride date<input id="rideDay" type="date"></label><label>Start time · IST<select id="slot"></select></label><small id="availability"></small></div>
+      <small>Excel EV will use these details and your account email to follow up. Your quote is a draft and rides need confirmation.</small>
+      <button id="sendEV" class="ink wide" type="submit">Send request →</button>
+      <p id="failure" role="alert"></p>
+    </form>
+    <div id="receipt" hidden><p id="thanks"></p><button class="ink wide" id="doneEV">Done</button></div>
+  </dialog>
+</div>
+<script src="/assets/excelev/studio/studio.js"></script>
+{% endblock %}

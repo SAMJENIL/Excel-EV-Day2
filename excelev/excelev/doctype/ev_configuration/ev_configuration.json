@@ -1,0 +1,120 @@
+{
+  "doctype": "DocType",
+  "name": "EV Configuration",
+  "module": "Excelev",
+  "autoname": "format:EVQ-{#####}",
+  "naming_rule": "Expression",
+  "field_order": [
+    "requested_by",
+    "buyer_name",
+    "mobile",
+    "vehicle_model",
+    "paint",
+    "extras",
+    "estimate",
+    "lead",
+    "quotation",
+    "ride",
+    "request_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "requested_by",
+      "label": "Requested By",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "in_list_view": 0,
+      "options": "User"
+    },
+    {
+      "fieldname": "buyer_name",
+      "label": "Name",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "mobile",
+      "label": "Mobile",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 0
+    },
+    {
+      "fieldname": "vehicle_model",
+      "label": "Model",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "in_list_view": 1,
+      "options": "Item"
+    },
+    {
+      "fieldname": "paint",
+      "label": "Colour",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "extras",
+      "label": "Accessories",
+      "fieldtype": "Small Text",
+      "read_only": 1,
+      "in_list_view": 0
+    },
+    {
+      "fieldname": "estimate",
+      "label": "Estimated subtotal",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "in_list_view": 0
+    },
+    {
+      "fieldname": "lead",
+      "label": "Lead",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "in_list_view": 0,
+      "options": "Lead"
+    },
+    {
+      "fieldname": "quotation",
+      "label": "Quotation",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "in_list_view": 1,
+      "options": "Quotation"
+    },
+    {
+      "fieldname": "ride",
+      "label": "Test Ride",
+      "fieldtype": "Link",
+      "read_only": 1,
+      "in_list_view": 1,
+      "options": "EV Test Ride"
+    },
+    {
+      "fieldname": "request_key",
+      "label": "Request Key",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "in_list_view": 0,
+      "hidden": 1,
+      "unique": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "Sales Manager",
+      "read": 1,
+      "report": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC"
+}

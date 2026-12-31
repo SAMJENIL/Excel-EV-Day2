@@ -1,0 +1,96 @@
+#ev{--ink:#101e32;--mint:#63f2cc;--line:#dce3ea;color:var(--ink);font:15px/1.5 system-ui,sans-serif;max-width:1180px;margin:12px auto 48px;overflow-wrap:anywhere}
+#ev *{box-sizing:border-box}
+#ev [hidden]{display:none!important}
+#ev .mast,#ev .letter,#ev .metrics,#ev .pair,#ev .cert,#ev .tools,#ev .switcher{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#ev .mast,#ev .letter{background:var(--ink);color:white;padding:15px 26px;border-radius:18px 18px 0 0}
+#ev .mast b,#ev .letter b{font-size:17px;letter-spacing:1.5px;display:flex;align-items:center;gap:10px}
+#ev i{display:inline-grid;place-items:center;background:var(--mint);color:var(--ink);width:30px;height:32px;border-radius:10px 3px;font:bold 25px/1 Arial}
+#ev #dealerName{font-size:14px;text-align:right}
+#ev .showroom{display:grid;grid-template-columns:1fr 49%;align-items:center;background:linear-gradient(110deg,#edf2fa,#d5d9df);border-radius:0 0 18px 18px;overflow:hidden}
+#ev .showroom>div{padding:26px 0 26px 7%}
+#ev .showroom img{width:100%;display:block;mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 6%);margin:12px 0}
+#ev small{color:#087261;letter-spacing:1.7px;font-size:11px;text-transform:uppercase;font-weight:750}
+#ev h1,#ev h2{color:var(--ink);font-weight:680;line-height:1.12;margin:7px 0;letter-spacing:-.04em}
+#ev h1{font-size:clamp(30px,3.3vw,48px)}
+#ev h2{font-size:22px}
+#ev p,#ev .pair span,#ev .vehicle span{color:#506177}
+#ev p{margin:12px 0 18px}
+#ev .showroom p{margin-bottom:0}
+#ev button,#ev input,#ev select,#ev a.primary{font:inherit;font-size:14px;color:var(--ink);background:white;border:1px solid var(--line);border-radius:10px;padding:11px 14px;line-height:20px;min-width:0}
+#ev button,#ev a.primary{font-weight:600;cursor:pointer;display:inline-block}
+#ev button:hover{background:#eef6f7}
+#ev .primary,#ev a.primary{background:var(--ink);color:white;border-color:var(--ink);padding:12px 19px}
+#ev .primary:hover{background:#05665a;color:white}
+#ev :disabled{opacity:.6;cursor:wait}
+#ev :focus-visible{outline:3px solid #148eae;outline-offset:2px}
+#ev .metrics{margin:18px 0 28px;padding:18px 26px;background:#f5f8fa;border-radius:16px}
+#ev #stats{display:grid;grid-template-columns:repeat(3,1fr);flex:1;color:#576479;font-size:14px}
+#ev #stats div{border-left:1px solid var(--line);padding-left:12%}
+#ev #stats div:first-child{padding:0;border:0}
+#ev strong{font-weight:700}
+#ev #stats strong{display:block;font-size:30px;color:var(--ink);line-height:1.15}
+#ev #stats div:last-child strong{color:#087261}
+#ev .tools{flex-wrap:wrap;margin:0 0 20px}
+#ev .switcher{gap:4px;background:#edf2f6;border-radius:13px;padding:4px;margin-right:auto}
+#ev .switcher button{border:none;background:transparent;padding:10px 15px}
+#ev .switcher .on{background:white;box-shadow:0 2px 6px #142b4317;color:#006451}
+#ev #findEV{width:255px}
+#ev .vehicle,#ev .columns>*,#ev .paper{border:1px solid var(--line);border-radius:18px;padding:24px;background:white;box-shadow:0 6px 22px #15264008}
+#ev .vehicle{display:grid;grid-template-columns:17% 1fr 1.25fr auto;align-items:center;gap:3%;margin-bottom:14px;padding:16px 24px 16px 16px}
+#ev .bike{display:block;overflow:hidden;border-radius:12px;aspect-ratio:1011/778}
+#ev .bike img{display:block;width:200%;max-width:none;height:auto}
+#ev .prime img{transform:translateX(-50%)}
+#ev .pair{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+#ev .pair b{text-align:right;font-weight:600}
+#ev #backEV{margin:18px 0}
+#ev .columns{display:grid;grid-template-columns:2fr 3fr;gap:24px;margin-top:24px}
+#ev .columns .bike{max-width:260px;margin:auto}
+#ev label{display:block;font-size:14px;margin-top:18px}
+#ev label input{width:100%;display:block;margin-top:6px}
+#ev #notice{color:#aa3021}
+#ev .paper{max-width:810px;margin:auto;padding:32px}
+#ev .letter{border-radius:10px}
+#ev .cert{margin:26px 0}
+#ev .cert .bike{width:30%;flex-shrink:0}
+#ev .paper h1{font-size:36px}
+#ev .paper h2{margin:26px 0 12px}
+#ev table{width:100%;border-collapse:collapse;font-size:14px}
+#ev th,#ev td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+#ev th{background:#e2f6f0;color:#134b44}
+#ev .paper p{font-size:14px}
+@media screen and (max-width:960px){
+ #ev .vehicle{grid-template-columns:28% 1fr}
+ #ev .vehicle>div:last-of-type{grid-column:1/-1}
+ #ev .vehicle button{grid-column:1/-1}
+ #ev .tools .switcher{width:100%}
+ #ev .switcher button,#ev #findEV{flex:1}
+}
+@media screen and (max-width:680px){
+ #ev .mast,#ev .letter,#ev .paper,#ev .metrics{padding:14px}
+ #ev .mast b,#ev .letter b{font-size:13px;letter-spacing:.5px}
+ #ev .showroom,#ev .columns{grid-template-columns:1fr}
+ #ev .showroom>div{padding:22px 18px 6px}
+ #ev .showroom img{mask-image:none;margin-bottom:0}
+ #ev .metrics,#ev .cert{flex-wrap:wrap}
+ #ev #stats{flex-basis:100%;font-size:12px}
+ #ev #stats strong{font-size:24px}
+ #ev .switcher button{padding:9px 4px;font-size:12px}
+ #ev .vehicle{gap:12px;padding:14px}
+ #ev .vehicle h2{font-size:19px}
+ #ev .cert .bike{width:45%}
+ #ev th,#ev td{font-size:12px;padding:8px 3px}
+ #ev .paper h1{font-size:26px}
+}
+@media print{
+ body:has(#printEV) :is(header,footer,nav,.navbar,.web-footer,.page-header-wrapper,.page-breadcrumbs),
+ #ev .mast,#ev button,#ev #notice{display:none!important}
+ #ev{margin:0;print-color-adjust:exact}
+ #ev .paper{padding:0;border:0;box-shadow:none;break-inside:avoid}
+ #ev .letter,#ev .letter b{color:#101e32;background:white;border-bottom:2px solid #087261}
+}
+#ev .serviceEV{max-width:810px;margin:0 auto 20px;padding:24px;border:1px solid #c7e3da;border-radius:18px;background:#f4fbf9}
+#ev .partsEV{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:16px 0}
+#ev .partsEV>div{background:white;border-radius:12px;padding:14px;border:1px solid #d4e8e2}
+#ev .partsEV h2{font-size:19px}
+#ev .partsEV span{font-size:13px;color:#405d61}
+@media print{#ev .serviceEV{display:none!important}}

@@ -1,0 +1,145 @@
+{
+  "doctype": "DocType",
+  "name": "EV Component Replacement",
+  "module": "Excelev",
+  "autoname": "format:EVS-{#####}",
+  "naming_rule": "Expression",
+  "is_submittable": 1,
+  "track_changes": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "registration",
+    "vehicle_vin",
+    "component",
+    "old_serial",
+    "new_serial",
+    "service_date",
+    "coverage_until",
+    "service_type",
+    "reason",
+    "material_issue",
+    "return_receipt",
+    "technician",
+    "sequence",
+    "history"
+  ],
+  "fields": [
+    {
+      "label": "Registration",
+      "fieldname": "registration",
+      "fieldtype": "Link",
+      "options": "EV Retail Registration",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "label": "Vehicle VIN",
+      "fieldname": "vehicle_vin",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "label": "Component",
+      "fieldname": "component",
+      "fieldtype": "Select",
+      "options": "\nBattery\nMotor\nController",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "label": "Old Serial",
+      "fieldname": "old_serial",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "label": "New Serial",
+      "fieldname": "new_serial",
+      "fieldtype": "Link",
+      "options": "Serial No",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "label": "Service Date",
+      "fieldname": "service_date",
+      "fieldtype": "Date",
+      "default": "Today",
+      "reqd": 1
+    },
+    {
+      "label": "Coverage Until",
+      "fieldname": "coverage_until",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "label": "Service Type",
+      "fieldname": "service_type",
+      "fieldtype": "Select",
+      "options": "\nWarranty\nChargeable",
+      "reqd": 1
+    },
+    {
+      "label": "Reason",
+      "fieldname": "reason",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "label": "Material Issue",
+      "fieldname": "material_issue",
+      "fieldtype": "Link",
+      "options": "Stock Entry",
+      "reqd": 1
+    },
+    {
+      "label": "Return Receipt",
+      "fieldname": "return_receipt",
+      "fieldtype": "Link",
+      "options": "Stock Entry"
+    },
+    {
+      "label": "Technician",
+      "fieldname": "technician",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "label": "Sequence",
+      "fieldname": "sequence",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "label": "History",
+      "fieldname": "history",
+      "fieldtype": "HTML"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "print": 1,
+      "report": 1,
+      "submit": 1
+    },
+    {
+      "role": "Stock Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "print": 1,
+      "report": 1,
+      "submit": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC"
+}

@@ -58,4 +58,29 @@ and prevents overlapping bookings.
 - Hooks (doctype_js, doc_events)
 - Fixtures
 - Custom Fields
-- Client-side and Server-side Validations
+- Client-side and Server-side Validations 
+
+
+## Day 2 - AI Assisted Customizations
+
+### CUST-04 - Dealer Portal
+- Dealer-specific vehicle access, retail registration and component warranty calculation.
+
+### CUST-05 - Component Replacement
+- Tracks battery, motor and controller replacements while preserving original VIN mapping and warranty expiry.
+
+### CUST-06 - EV Studio
+- 3D scooter configuration, colour and accessory selection, price calculation, automatic Lead and Quotation creation and test ride booking.
+
+### Report
+- EV VIN Lifecycle - Tracks vehicle manufacturing, delivery, warranty and replacement history.
+
+## Additional Frappe Concepts Used
+
+- Whitelisted Methods
+- Document API and Database API
+- Website User and Role Permissions
+- Custom Web Pages
+- Script Report
+- Document Controller Methods
+- Client-Server Communication
